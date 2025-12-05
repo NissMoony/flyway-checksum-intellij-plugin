@@ -1,0 +1,68 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>ru.niss.flyway.checksum</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-name -->
+    <name>Flyway Checksum</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://www.yourcompany.com">Niss</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-description -->
+    <description><![CDATA[
+    <h3>🛠️ Flyway Migration Checksum</h3>
+
+    <p>
+    Plugin for Flyway migration management.
+    Retrieve migration details, calculate checksum and generate fix script for already executed migration.
+    </p>
+
+    <h4>✨ Core Features:</h4>
+    <ul>
+        <li>Calculate Flyway CRC32 checksums instantly</li>
+        <li>Display migration version, description & checksums</li>
+        <li>Generate SQL to update flyway_schema_history</li>
+        <li>Copy checksums and scripts with one click</li>
+        <li>Support for all Flyway file naming conventions</li>
+    </ul>
+
+    <h4>🚀 Quick Start:</h4>
+    <ol>
+        <li>Right-click migration file → "Flyway Migration Checksum"</li>
+        <li>View checksum, version and description</li>
+        <li>Copy generated SQL script</li>
+        <li>Execute in your database to fix checksum</li>
+    </ol>
+
+    <h4>📋 Example SQL:</h4>
+    <pre style="background-color: #f5f5f5; padding: 10px; border-radius: 3px; border: 1px solid #ddd;">
+    UPDATE flyway_schema_history
+    SET checksum = [calculated_value]
+    WHERE version = '[extracted_version]';
+    </pre>
+  ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+
+    </extensions>
+
+    <actions>
+        <action id="ru.niss.flyway.checksum.ui.MigrationInfoAction"
+                class="ru.niss.flyway.checksum.ui.MigrationInfoAction"
+                icon="AllIcons.Debugger.EvaluateExpression"
+                text="Flyway Migration Checksum">
+            <add-to-group group-id="EditorPopupMenu"/>
+            <add-to-group group-id="ProjectViewPopupMenu"/>
+        </action>
+    </actions>
+
+</idea-plugin>
